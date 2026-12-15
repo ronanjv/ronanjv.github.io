@@ -1770,5 +1770,137 @@
       "Data Analysis I",
       "Homework 4 – Regression Consult"
     ]
+  },
+  {
+    "objectID": "SlideDeckFinal/Project/SlideDeck.html#does-a-middle-option-narrow-racewealth-gaps",
+    "href": "SlideDeckFinal/Project/SlideDeck.html#does-a-middle-option-narrow-racewealth-gaps",
+    "title": "Children’s Race–Wealth Associations",
+    "section": "Does a middle option narrow race–wealth gaps?",
+    "text": "Does a middle option narrow race–wealth gaps?\nChildren matched White, Black, Latinx, and Asian targets to houses representing different levels of wealth.\n\n\n2-house condition\nPoor or Rich\n45 children\n\n\n3-house condition\nPoor, Middle, or Rich\n40 children\n\n\n\nDoes a forced choice make race–wealth associations look stronger? Children were randomly assigned to one of the two tasks.\n\n\nThe course materials ask whether the conventional two-choice format magnifies apparent race–wealth associations. Each child completed one task format, not both. The 3-house condition offered Poor, Middle, and Rich. The 2-house condition offered Poor and Rich only. Later slides use low wealth for Poor and high wealth for Rich.",
+    "crumbs": [
+      "Data Analysis I",
+      "Data Analysis Final – SlideDeck"
+    ]
+  },
+  {
+    "objectID": "SlideDeckFinal/Project/SlideDeck.html#how-we-measured-placement",
+    "href": "SlideDeckFinal/Project/SlideDeck.html#how-we-measured-placement",
+    "title": "Children’s Race–Wealth Associations",
+    "section": "How we measured placement",
+    "text": "How we measured placement\n\n\n\n\n\n\n\nQuantity\nWhat we used\n\n\n\n\nChildren\n85 total\n\n\nTrials\n24 per child, six per target race\n\n\nUnit of analysis\nOne low-wealth share and one high-wealth share per child and target race\n\n\nDenominator\nAll six trials for that child and target race\n\n\n\n\nWe compared Poor and Rich because both tasks offered them. In the 3-house task, Middle choices still counted in the denominator.\n\n\nFor example, a child who places two of six targets in the low-wealth house has a low-wealth share of 2/6, regardless of how the other four placements split between middle and high. The code computes all three shares before dropping the middle outcome. A middle choice still counts as a trial, so low and high shares can sum to less than 100% when there are three houses. Modeling the original categories directly is harder because middle is unavailable by design in the two-house task and each child makes repeated choices.",
+    "crumbs": [
+      "Data Analysis I",
+      "Data Analysis Final – SlideDeck"
+    ]
+  },
+  {
+    "objectID": "SlideDeckFinal/Project/SlideDeck.html#observed-placements",
+    "href": "SlideDeckFinal/Project/SlideDeck.html#observed-placements",
+    "title": "Children’s Race–Wealth Associations",
+    "section": "Observed placements",
+    "text": "Observed placements\n\n\nRead across: Three houses on the left, two on the right. Error bars: ±1 standard error around the mean.\n\n\n“Poor” means low wealth, and “Rich” means high wealth. Start with the two-house panels on the right and compare Black and White targets within each row. Then look at the same pair on the left. These are unadjusted means of the child-level shares.",
+    "crumbs": [
+      "Data Analysis I",
+      "Data Analysis Final – SlideDeck"
+    ]
+  },
+  {
+    "objectID": "SlideDeckFinal/Project/SlideDeck.html#how-the-model-compares-conditions",
+    "href": "SlideDeckFinal/Project/SlideDeck.html#how-the-model-compares-conditions",
+    "title": "Children’s Race–Wealth Associations",
+    "section": "How the model compares conditions",
+    "text": "How the model compares conditions\nWe fit a weighted binomial mixed-effects model to the low- and high-wealth shares.\n\n\n\n\n\n\n\nModel term\nWhat it does\n\n\n\n\nPlacement × condition × target race\nLets the condition difference vary by target race and by low vs. high placement\n\n\nRandom intercept for each child\nAllows a different baseline for each child\n\n\nAge, location, and participant race\nAdjusts for differences in these characteristics\n\n\nTrial-count weights\nUses the number of trials behind each share\n\n\n\n\nFit check: The child-level variance was near zero (a singular fit). The two shares also come from the same trials.\n\n\nIn R: glmer(Proportion ~ (1 | ID) + Placement * Condition * TargetRace + Age + Location + SubRace, family = “binomial”, weights = n_trials). The two share outcomes are derived from the same placements. In the two-house task, they are complements. The fitted child-level random intercept produced a singular-fit warning, so we present the prediction patterns descriptively.",
+    "crumbs": [
+      "Data Analysis I",
+      "Data Analysis Final – SlideDeck"
+    ]
+  },
+  {
+    "objectID": "SlideDeckFinal/Project/SlideDeck.html#residuals-from-the-placement-model",
+    "href": "SlideDeckFinal/Project/SlideDeck.html#residuals-from-the-placement-model",
+    "title": "Children’s Race–Wealth Associations",
+    "section": "Residuals from the placement model",
+    "text": "Residuals from the placement model\n\n\nEach point represents one modeled placement share. Positive deviance residuals indicate more placements than predicted, and negative values indicate fewer.\n\n\nThe supplied call, plotResiduals(mod), uses residuals(mod) with studentization off. For this glmer fit, these are conditional deviance residuals. Their sign records the direction of the discrepancy, and their magnitude is the square root of the grouped binomial observation’s contribution to deviance. Left, the black line connects the quartiles, the histogram summarizes the residuals, and the two curves compare empirical and Gaussian densities. Right, the fitted values incorporate the estimated child intercepts. The dotted lines are reference guides.",
+    "crumbs": [
+      "Data Analysis I",
+      "Data Analysis Final – SlideDeck"
+    ]
+  },
+  {
+    "objectID": "SlideDeckFinal/Project/SlideDeck.html#what-the-residuals-tell-us",
+    "href": "SlideDeckFinal/Project/SlideDeck.html#what-the-residuals-tell-us",
+    "title": "Children’s Race–Wealth Associations",
+    "section": "What the residuals tell us",
+    "text": "What the residuals tell us\nCenter and tails. The 616 residuals broadly follow the Q–Q line through the center, with steps and departures in the tails. A few cross the ±3 guides in the right panel (range −3.53 to +3.67).\nWhy bands appear. Each share comes from six trials and can take only seven values. As fitted probabilities change, these counts trace separate bands in the right panel.\nLimits of the check. The binomial model allows discrete, non-normal residuals. The Q–Q plot alone cannot establish independence, rule out extra-binomial variation, or verify the random-intercept distribution.\n\nA Gaussian Q–Q plot compares ordered deviance residuals with Gaussian quantiles. Curvature measures departure from that reference, but ordinary Gaussian errors are not assumed here. Poor and Rich counts reuse the same trials and are exact complements in the two-house condition. The child intercept variance was estimated near zero. Neither issue is resolved by the residual plot. A simulation-based dispersion check would address a different question and was not performed. See the lme4 residuals reference and the DHARMa vignette.",
+    "crumbs": [
+      "Data Analysis I",
+      "Data Analysis Final – SlideDeck"
+    ]
+  },
+  {
+    "objectID": "SlideDeckFinal/Project/SlideDeck.html#model-predictions",
+    "href": "SlideDeckFinal/Project/SlideDeck.html#model-predictions",
+    "title": "Children’s Race–Wealth Associations",
+    "section": "Model predictions",
+    "text": "Model predictions\n\n\nSame comparison, after adjustment. Error bars show each predicted share ±2 standard errors.\n\n\nThe predictions come from ggaverage() in the supplied R code. The panel layout matches the observed graph. These error bars describe uncertainty in individual predictions. They do not test whether the White–Black gap changed across tasks.",
+    "crumbs": [
+      "Data Analysis I",
+      "Data Analysis Final – SlideDeck"
+    ]
+  },
+  {
+    "objectID": "SlideDeckFinal/Project/SlideDeck.html#whiteblack-gaps-were-smaller-with-three-houses",
+    "href": "SlideDeckFinal/Project/SlideDeck.html#whiteblack-gaps-were-smaller-with-three-houses",
+    "title": "Children’s Race–Wealth Associations",
+    "section": "White–Black gaps were smaller with three houses",
+    "text": "White–Black gaps were smaller with three houses\n\nWith two houses: Children placed Black targets in the low-wealth house more often than White targets, and White targets in the high-wealth house more often than Black targets.\nWith three houses: Both gaps were smaller in the observed data and in the model predictions.\n\n\nThe plots show a descriptive pattern. The next slide tests condition differences within each target race. Testing whether race gaps narrowed would require comparing the gaps themselves.\n\n\nCompare Black minus White for low-wealth choices and White minus Black for high-wealth choices. For each, subtract the three-house gap from the two-house gap on the probability scale, and estimate uncertainty for that difference. A test of two versus three houses for one target race is not the same contrast. The supplied script begins a follow-up contrast block, but neither figure shows a completed test of the change in the race gap.",
+    "crumbs": [
+      "Data Analysis I",
+      "Data Analysis Final – SlideDeck"
+    ]
+  },
+  {
+    "objectID": "SlideDeckFinal/Project/SlideDeck.html#significant-differences-by-house-condition",
+    "href": "SlideDeckFinal/Project/SlideDeck.html#significant-differences-by-house-condition",
+    "title": "Children’s Race–Wealth Associations",
+    "section": "Significant differences by house condition",
+    "text": "Significant differences by house condition\nSix of eight comparisons were significant. In all six, the estimated placement rate was lower in the 3-house condition.\n\n\n\nPlacement\nTarget race\n2-house\n3-house\nChange (pp)\nAdjusted p\n\n\n\n\nPoor\nBlack\n62.6%\n34.0%\n-28.7\n&lt;0.0001\n\n\nPoor\nLatinx\n45.9%\n32.1%\n-13.8\n0.0069\n\n\nPoor\nAsian\n45.5%\n29.7%\n-15.8\n0.0017\n\n\nRich\nWhite\n68.2%\n37.3%\n-31.0\n&lt;0.0001\n\n\nRich\nLatinx\n52.2%\n32.1%\n-20.2\n&lt;0.0001\n\n\nRich\nAsian\n52.6%\n33.0%\n-19.6\n&lt;0.0001\n\n\n\n\nChange = 3-house minus 2-house, in percentage points. Only contrasts with Holm-adjusted p ≤ .05 are shown.\n\n\nThese are the supplied model’s emmeans condition contrasts on the probability scale. The table controls the family-wise error rate by applying Holm across all eight race-by-placement tests. The two comparisons not shown are White–Poor and Black–Rich. Each estimate is computed before rounding. The contrast table uses emmeans reference-grid averaging, whereas the plots use ggaverage, so the estimates are not identical to the plotted values. The original model produced a singular-fit warning. These within-race contrasts do not test whether a between-race gap narrowed or whether children changed their beliefs.",
+    "crumbs": [
+      "Data Analysis I",
+      "Data Analysis Final – SlideDeck"
+    ]
+  },
+  {
+    "objectID": "SlideDeckFinal/Project/SlideDeck.html#sources",
+    "href": "SlideDeckFinal/Project/SlideDeck.html#sources",
+    "title": "Children’s Race–Wealth Associations",
+    "section": "Sources",
+    "text": "Sources\nStudy and data: MATH 354 course handout, In Class Data Analysis, and the accompanying placement dataset.\nR packages used: tidyverse, lme4, ggeffects, patchwork, and emmeans.\n\n\nBates, Douglas, Martin Mächler, Ben Bolker, and Steve Walker. 2015. “Fitting Linear Mixed-Effects Models Using lme4.” Journal of Statistical Software 67 (1): 1–48. https://doi.org/10.18637/jss.v067.i01.\n\n\nLenth, Russell V., and Julia Piaskowski. 2026. Emmeans: Estimated Marginal Means, Aka Least-Squares Means. https://doi.org/10.32614/CRAN.package.emmeans.\n\n\nLüdecke, Daniel. 2018. “Ggeffects: Tidy Data Frames of Marginal Effects from Regression Models.” Journal of Open Source Software 3 (26): 772. https://doi.org/10.21105/joss.00772.\n\n\nPedersen, Thomas Lin. 2025. Patchwork: The Composer of Plots. https://doi.org/10.32614/CRAN.package.patchwork.\n\n\nWickham, Hadley, Mara Averick, Jennifer Bryan, et al. 2019. “Welcome to the tidyverse.” Journal of Open Source Software 4 (43): 1686. https://doi.org/10.21105/joss.01686.",
+    "crumbs": [
+      "Data Analysis I",
+      "Data Analysis Final – SlideDeck"
+    ]
+  },
+  {
+    "objectID": "SlideDeckFinal/Project/SlideDeck.html#appendix-model-specification",
+    "href": "SlideDeckFinal/Project/SlideDeck.html#appendix-model-specification",
+    "title": "Children’s Race–Wealth Associations",
+    "section": "Appendix: Model specification",
+    "text": "Appendix: Model specification\nBinomial logit model. For each child, target race, and house outcome (low or high), the numerator counts placements in that house and the trial count supplies the denominator.\n\nProportion ~ Placement * Condition * TargetRace +\n             Age + Location + SubRace + (1 | ID)\n\n\nThe interaction includes all lower-order terms and lets the race gap differ by task and by house outcome.\nThe two outcomes share the same trials. In the two-house task, the low and high counts are exact complements.\n\n\nThis is the formula in code.r, with a binomial family, logit link, and n_trials as weights. A child intercept allows repeated rows from the same child to share a baseline, but does not capture the exact dependence between two outcomes from the same set of trials. The singular fit means the estimated intercept variance is at or near the boundary. The plots are useful descriptively. A joint analysis would need to account for the mutually exclusive choices and the absence of a middle option in one task.",
+    "crumbs": [
+      "Data Analysis I",
+      "Data Analysis Final – SlideDeck"
+    ]
+  },
+  {
+    "objectID": "SlideDeckFinal/Project/SlideDeck.html#what-we-did-different",
+    "href": "SlideDeckFinal/Project/SlideDeck.html#what-we-did-different",
+    "title": "Children’s Race–Wealth Associations",
+    "section": "What We did Different",
+    "text": "What We did Different\n\nOur Original Models\nŶ=B0̂+B+1̂*x1+B2̂x1x2+B3̂*x1x3\\hat{Y} = \\hat{B_0} + \\hat{B+1} * x_1 + \\hat{B_2}x_1 x_2 + \\hat{B_3} * x_1 x_3\nŶ=B0̂+B+1̂*x1+B2̂*x2+B3̂*x3+B4̂*x4+B5̂*x5+B6̂*x6+B7̂*x7\\hat{Y} = \\hat{B_0} + \\hat{B+1} * x_1 + \\hat{B_2} * x_2 + \\hat{B_3} * x_3 + \\hat{B_4} * x_4 + \\hat{B_5} * x_5 + \\hat{B_6} * x_6 + \\hat{B_7} * x_7\nSwitch from emtrends suggested on exam to emmmeans for post hoc testing\nSwitched to a generalized mixed effects model with random intercept for each participant\n\n\nOverall we stayed pretty similar to our original plans, reconciling small differences in our original ideas from in class. The only major change was changing our model and we did not need any residual transformations that were suggested if needed on the exam (IRWLS or log transformation).",
+    "crumbs": [
+      "Data Analysis I",
+      "Data Analysis Final – SlideDeck"
+    ]
   }
 ]

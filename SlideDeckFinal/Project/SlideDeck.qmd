@@ -1,0 +1,596 @@
+---
+title: "Children’s Race–Wealth Associations"
+subtitle: "What changes when a middle-wealth option is available?"
+author: "Reagan Sernick & Ronan Valle"
+date: 2026-12-15
+date-format: "MMMM D, YYYY"
+institute: "Colgate University"
+bibliography: references.bib
+nocite: |
+  @tidyverse, @lme4, @ggeffects, @patchwork, @emmeans
+execute:
+  echo: false
+  message: false
+  warning: false
+format:
+  revealjs:
+    theme: simple
+    include-in-header:
+      text: |
+        <style>
+        .reveal {
+          --colgate-seal: url("ColgateSeal.png");
+        }
+        .reveal .slides section h2 {
+          position: relative;
+          box-sizing: border-box;
+          min-height: 90px; display: grid; align-content: center;
+          padding: 0.25em 104px 0.25em 0.5em !important;
+          background: #D2D4D6 !important;
+          color: #411217 !important;
+          border-bottom: 3px solid #E10028 !important;
+        }
+        .reveal .slides section h2::after {
+          content: "";
+          position: absolute;
+          top: 50%;
+          right: 14px;
+          transform: translateY(-50%);
+          width: 70px;
+          height: 70px;
+          background: var(--colgate-seal) center / contain no-repeat;
+          pointer-events: none;
+        }
+        
+        .reveal {
+          color: #222;
+          font-size: 30px;
+        }
+        .reveal .slides section {
+          text-align: left;
+        }
+        .reveal .slides section h2 {
+          font-size: 1.37em;
+          line-height: 1.08;
+          margin: 0 0 .56em;
+          min-height: 92px;
+          padding-left: 24px !important;
+        }
+        .reveal .slides section h2::after {
+          width: 74px;
+          height: 74px;
+          right: 15px;
+        }
+        .reveal #title-slide {
+          text-align: left;
+          padding: 150px 0 0;
+          box-sizing: border-box;
+        }
+        .reveal #title-slide h1 {
+          font-size: 2.36em;
+          letter-spacing: -.025em;
+          line-height: 1.04;
+          max-width: 960px;
+          margin-bottom: .22em;
+        }
+        .reveal #title-slide .subtitle {
+          font-size: 1.16em;
+          color: #333;
+          max-width: 980px;
+          margin: 0 0 40px;
+        }
+        .reveal #title-slide .quarto-title-authors {
+          display: block;
+        }
+        .reveal #title-slide .quarto-title-author {
+          padding: 17px 0 0;
+          border-top: 3px solid #E10028;
+          max-width: 230px;
+        }
+        .reveal #title-slide .quarto-title-author-name {
+          font-weight: 600;
+          white-space: nowrap;
+        }
+        .reveal #title-slide .date {
+          font-size: .78em;
+          margin-top: .45em;
+        }
+        .reveal .task-options {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 36px;
+          margin: 32px 0;
+        }
+        .reveal .task-option {
+          border-top: 2px solid #a99195;
+          padding: 15px 0 0;
+        }
+        .reveal .task-option p {
+          margin: 0 0 4px;
+        }
+        .reveal .task-option .option-label {
+          font-size: .78em;
+          font-weight: 650;
+          color: #411217;
+        }
+        .reveal .task-option p:last-child {
+          color: #545454;
+          font-size: .84em;
+          margin-top: 8px;
+        }
+        .reveal .key-point {
+          background: #f4f1f1;
+          border-left: 4px solid #E10028;
+          margin-top: 30px;
+          padding: 14px 18px;
+          font-size: .89em;
+        }
+        .reveal .key-point p {
+          margin: 0;
+        }
+        .reveal .slides table {
+          width: 100%;
+          margin: 12px 0 0;
+          font-size: .88em;
+          line-height: 1.18;
+        }
+        .reveal .slides table th {
+          color: #411217;
+          border-bottom: 2px solid #a99195;
+          padding: 10px 13px;
+        }
+        .reveal .slides table td {
+          border-bottom: 1px solid #ddd8d9;
+          padding: 13px;
+        }
+        .reveal .slides table td:first-child {
+          width: 34%;
+          font-weight: 600;
+        }
+        .reveal .slides table tbody tr:nth-child(even) td {
+          background-color: #f6f5f5;
+        }
+        .reveal .chart-slide h2 {
+          margin-bottom: 12px !important;
+        }
+        .reveal .chart-slide p:has(> img), .reveal .chart-slide .quarto-figure {
+          margin: 0;
+        }
+        .reveal .chart-slide img {
+          display: block;
+          height: auto;
+          max-height: 488px;
+          max-width: 100%;
+          object-fit: contain;
+          margin: 0 auto;
+        }
+        .reveal .chart-caption {
+          border-top: 1px solid #d0c8c9;
+          margin-top: 9px;
+          padding-top: 8px;
+          color: #414141;
+          font-size: .70em;
+          line-height: 1.25;
+        }
+        .reveal .chart-caption p {
+          margin: 0;
+        }
+        .reveal .findings p {
+          margin: 26px 0;
+          max-width: 945px;
+        }
+        .reveal .sources {
+          font-size: .83em;
+        }
+        .reveal .sources h2 {
+          font-size: 1.65em !important;
+        }
+        .reveal .sources #refs {
+          margin-top: 20px;
+          font-size: .92em;
+          line-height: 1.25;
+          overflow-wrap: anywhere;
+        }
+        .reveal .sources .csl-entry {
+          margin-bottom: 14px;
+        }
+        
+        .reveal .method-note {
+          margin-top: 17px;
+          color: #434343;
+          font-size: .72em;
+          line-height: 1.3;
+        }
+        .reveal .method-note p { margin: 0; }
+        
+        .reveal .appendix {
+          font-size: .9em;
+        }
+        .reveal .appendix h2 {
+          font-size: 1.52em !important;
+        }
+        .reveal .appendix .model-formula pre {
+          margin: 24px 0;
+          width: 100%;
+          padding: 15px 20px;
+          box-sizing: border-box;
+          background: #f4f1f1;
+          border-left: 4px solid #E10028;
+          box-shadow: none;
+          font-size: .80em;
+          line-height: 1.3;
+        }
+        .reveal .appendix .model-formula code {
+          background: transparent;
+        }
+        .reveal .appendix li {
+          margin-bottom: 10px;
+        }
+        .reveal .appendix table td:first-child {
+          width: 29%;
+        }
+        
+        .reveal .condition-contrasts table {
+          font-size: .79em;
+          table-layout: auto;
+        }
+        .reveal .condition-contrasts table td:first-child {
+          width: auto;
+        }
+        .reveal .condition-contrasts table th,
+        .reveal .condition-contrasts table td {
+          padding: 9px 11px;
+          white-space: nowrap;
+        }
+        .reveal .condition-contrasts table td:nth-child(5) {
+          color: #411217;
+          font-weight: 600;
+        }
+        .reveal { --r-heading-color: #411217; --r-link-color: #004682; --r-link-color-hover: #E10028; }
+        .reveal .chart-slide .cell-output-display p { margin: 0; }
+        </style>
+      
+    embed-resources: true
+    beamer: {theme: default}
+    html-math-method: mathml
+    width: 1050
+    height: 700
+    margin: 0.05
+    center: false
+    transition: none
+    slide-number: "c/t"
+    slide-level: 2
+    menu: true
+    footer: "MATH 354"
+    
+---
+
+```{r}
+#| label: analysis
+#| include: false
+library(tidyverse)
+library(emmeans)
+library(ggeffects)
+library(patchwork)
+library(lme4)
+source("plotResiduals.R")
+
+dat = read_csv("Lei26.csv")
+
+dat <- dat |>
+  dplyr::select(resp, SID, Condition, Age, HHIncome, Race, Gender, Location, t_race) |>
+  rename(Placement = resp,
+         ID = SID,
+         SubRace = Race,
+         SubGender = Gender,
+         TargetRace = t_race) |>
+  mutate(Condition = if_else(Condition=="1", "3-House", "2-House"), #0 is primed (2 houses)
+         Placement = snakecase::to_title_case(Placement),
+         SubGender = case_when(SubGender==1 ~ "Girl", 
+                               SubGender==0 ~ "Boy",
+                               TRUE ~ "Not Reported"),
+         SubRace = case_when(SubRace=="1" ~ "Black",
+                          SubRace=="2" ~ "White", 
+                          SubRace=="3" ~ "Asian", 
+                          SubRace=="4" ~ "LatinX",
+                          SubRace=="5" ~ "Other",
+                          SubRace==""  ~ "Not Reported",
+                          grepl(x=SubRace, pattern = ",") ~ "Multiple",
+                          TRUE         ~ NA),
+          HHIncome = as.numeric(stringr::str_replace(HHIncome, pattern = ",", ""))) |>
+  mutate(Condition = factor(Condition,levels=c("3-House","2-House")),
+         Placement = factor(Placement, levels = c("Poor","Middle","Rich")),
+         TargetRace = factor(TargetRace, levels=c("White","Black","LatinX","Asian")))
+
+newdat = dat |> 
+  group_by(ID, Condition, Age, Location, SubRace, TargetRace) |>
+  dplyr::summarize(n_trials   = n(),
+            Poor  = mean(Placement == "Poor"),
+            Middle = mean(Placement == "Middle"),
+            Rich  = mean(Placement == "Rich"),
+            .groups = "drop") |>
+              dplyr::select(-Middle) |>
+  pivot_longer(c(Poor, Rich),
+               values_to = "Proportion",
+               names_to = "Placement") |>
+  mutate(Placement = factor(Placement, levels = c("Poor", "Rich")))
+
+p1 = ggplot(data = newdat |> filter(Condition == "3-House", Placement == "Poor")) +
+  stat_summary(fun = "mean", geom = "col", position = "stack", aes(x = TargetRace, y = Proportion, fill = "Poor"))+
+  stat_summary(fun.data = "mean_se", geom = "errorbar", width = 0.2, aes(x = TargetRace, y = Proportion)) +
+  labs(x = "Race", y = "Proportions", title = "3-House Poor") +
+  theme_minimal()
+p2 = ggplot(data = newdat |> filter(Condition == "2-House", Placement == "Poor")) +
+  stat_summary(fun = "mean", geom = "col", position = "stack", aes(x = TargetRace, y = Proportion, fill = "Poor"))+
+  stat_summary(fun.data = "mean_se", geom = "errorbar", width = 0.2, aes(x = TargetRace, y = Proportion)) +
+  labs(x = "Race", y = "Proportions", title = "2-House Poor") +
+  theme_minimal()
+p3 = ggplot(data = newdat |> filter(Condition == "3-House", Placement == "Rich")) +
+  stat_summary(fun = "mean", geom = "col", position = "stack", aes(x = TargetRace, y = Proportion, fill = "Rich"))+
+  stat_summary(fun.data = "mean_se", geom = "errorbar", width = 0.2, aes(x = TargetRace, y = Proportion)) +
+  labs(x = "Race", y = "Proportions", title = "3-House Rich") +
+  theme_minimal() 
+p4 = ggplot(data = newdat |> filter(Condition == "2-House", Placement == "Rich")) +
+  stat_summary(fun = "mean", geom = "col", position = "stack", aes(x = TargetRace, y = Proportion, fill = "Rich"))+
+  stat_summary(fun.data = "mean_se", geom = "errorbar", width = 0.2, aes(x = TargetRace, y = Proportion)) +
+  labs(x = "Race", y = "Proportions", title = "2-House Rich") +
+  theme_minimal()
+
+all_levels <- c("Poor", "Rich") 
+
+
+observed_plot <- ((p1 +p2) / (p3 + p4) ) & theme(legend.position = "none") & scale_y_continuous(limits = c(0, 1)) & scale_fill_discrete(limits = all_levels)
+
+
+
+mod = glmer(Proportion ~  (1 | ID) + Placement * Condition * TargetRace + Age + Location + SubRace, data = newdat, family = 'binomial', weights = n_trials)
+avg = ggaverage(mod, terms = c("Placement", "Condition", "TargetRace"))
+
+results = tibble(Condition = avg$group, Race = avg$facet, Pick = avg$x, Prediction = avg$predicted, StdError = avg$std.error) |> arrange(Condition)
+
+predicted_plot <- (ggplot(data = results |> filter(Condition == "3-House", Pick == "Poor")) +
+  geom_col(aes(x = Race, y = Prediction, fill = "Poor")) +
+  geom_errorbar(aes(x = Race, ymin = Prediction - 2*StdError, ymax = Prediction + 2*StdError), width = 0.2) +
+  labs(title = "3-House Poor") +
+ggplot(data = results |> filter(Condition == "2-House", Pick == "Poor")) +
+  geom_col(aes(x = Race, y = Prediction, fill = "Poor")) +
+  geom_errorbar(aes(x = Race, ymin = Prediction - 2*StdError, ymax = Prediction + 2*StdError), width = 0.2) +
+  labs(title = "2-House Poor")) / 
+(ggplot(data = results |> filter(Condition == "3-House", Pick == "Rich")) +
+  geom_col(aes(x = Race, y = Prediction, fill = "Rich")) +
+  geom_errorbar(aes(x = Race, ymin = Prediction - 2*StdError, ymax = Prediction + 2*StdError), width = 0.2) +
+  labs(title = "3-House Rich") +
+ggplot(data = results |> filter(Condition == "2-House", Pick == "Rich")) +
+  geom_col(aes(x = Race, y = Prediction, fill = "Rich")) +
+  geom_errorbar(aes(x = Race, ymin = Prediction - 2*StdError, ymax = Prediction + 2*StdError), width = 0.2) +
+  labs(title = "2-House Rich")) & scale_fill_discrete(limits = all_levels) & scale_y_continuous(limits = c(0,1)) & theme_minimal() & theme(legend.position = "none")
+
+emm <- emmeans(mod, ~ Condition | TargetRace * Placement)
+emm.prob <- regrid(emm, transform = "response")
+emm.pairs <- pairs(emm.prob, infer = TRUE)
+# Use a single family for all eight condition contrasts.
+contrasts <- as.data.frame(summary(emm.pairs, by = NULL, adjust = "holm"))
+rates <- as.data.frame(summary(emm.prob)) |>
+  dplyr::select(TargetRace, Placement, Condition, prob) |>
+  pivot_wider(names_from = Condition, values_from = prob)
+contrast_table <- contrasts |>
+  filter(p.value <= 0.05) |>
+  left_join(rates, by = c("TargetRace", "Placement")) |>
+  transmute(Placement, `Target race` = if_else(TargetRace == "LatinX", "Latinx", as.character(TargetRace)),
+            `2-house` = sprintf("%.1f%%", 100 * `2-House`),
+            `3-house` = sprintf("%.1f%%", 100 * `3-House`),
+            `Change (pp)` = sprintf("%.1f", 100 * estimate),
+            `Adjusted p` = if_else(p.value < 0.0001, "<0.0001", sprintf("%.4f", p.value)))
+```
+
+## Does a middle option narrow race–wealth gaps? {.study}
+
+Children matched White, Black, Latinx, and Asian targets to houses representing different levels of wealth.
+
+::: {.task-options}
+::: {.task-option}
+[2-house condition]{.option-label}
+
+**Poor or Rich**
+
+45 children
+:::
+
+::: {.task-option}
+[3-house condition]{.option-label}
+
+**Poor, Middle, or Rich**
+
+40 children
+:::
+:::
+
+::: {.key-point}
+Does a forced choice make race–wealth associations look stronger? Children were randomly assigned to one of the two tasks.
+:::
+
+::: {.notes}
+The course materials ask whether the conventional two-choice format magnifies apparent race–wealth associations. Each child completed one task format, not both. The 3-house condition offered Poor, Middle, and Rich. The 2-house condition offered Poor and Rich only. Later slides use low wealth for Poor and high wealth for Rich.
+:::
+
+## How we measured placement {.measurement}
+
+| Quantity | What we used |
+|:--|:--|
+| Children | 85 total |
+| Trials | 24 per child, six per target race |
+| Unit of analysis | One low-wealth share and one high-wealth share per child and target race |
+| Denominator | All six trials for that child and target race |
+
+::: {.key-point}
+We compared Poor and Rich because both tasks offered them. In the 3-house task, Middle choices still counted in the denominator.
+:::
+
+::: {.notes}
+For example, a child who places two of six targets in the low-wealth house has a low-wealth share of 2/6, regardless of how the other four placements split between middle and high. The code computes all three shares before dropping the middle outcome. A middle choice still counts as a trial, so low and high shares can sum to less than 100% when there are three houses. Modeling the original categories directly is harder because middle is unavailable by design in the two-house task and each child makes repeated choices.
+:::
+
+## Observed placements {.chart-slide}
+
+```{r}
+#| fig-width: 12.5
+#| fig-height: 6.1
+#| dpi: 175
+#| out-width: "100%"
+#| fig-alt: "Four panels of observed mean placement proportions. In the right-hand two-house panels, Black targets have a higher low-wealth share and White targets a higher high-wealth share. Both White–Black gaps look smaller in the left-hand three-house panels."
+observed_plot
+```
+
+::: {.chart-caption}
+**Read across:** Three houses on the left, two on the right. Error bars: ±1 standard error around the mean.
+:::
+
+::: {.notes}
+“Poor” means low wealth, and “Rich” means high wealth. Start with the two-house panels on the right and compare Black and White targets within each row. Then look at the same pair on the left. These are unadjusted means of the child-level shares.
+:::
+
+## How the model compares conditions {.model}
+
+We fit a **weighted binomial mixed-effects model** to the low- and high-wealth shares.
+
+| Model term | What it does |
+|:--|:--|
+| Placement × condition × target race | Lets the condition difference vary by target race and by low vs. high placement |
+| Random intercept for each child | Allows a different baseline for each child |
+| Age, location, and participant race | Adjusts for differences in these characteristics |
+| Trial-count weights | Uses the number of trials behind each share |
+
+::: {.method-note}
+**Fit check:** The child-level variance was near zero (a singular fit). The two shares also come from the same trials.
+:::
+
+::: {.notes}
+In R: glmer(Proportion ~ (1 | ID) + Placement * Condition * TargetRace + Age + Location + SubRace, family = "binomial", weights = n_trials). The two share outcomes are derived from the same placements. In the two-house task, they are complements. The fitted child-level random intercept produced a singular-fit warning, so we present the prediction patterns descriptively.
+:::
+
+## Residuals from the placement model {.chart-slide}
+
+```{r}
+#| fig-width: 12.5
+#| fig-height: 6.1
+#| dpi: 175
+#| out-width: "100%"
+#| fig-alt: "Normal Q–Q plot with an overlaid histogram of signed deviance residuals, alongside residuals versus fitted placement probabilities."
+plotResiduals(mod)
+```
+
+::: {.chart-caption}
+Each point represents one modeled placement share. Positive deviance residuals indicate more placements than predicted, and negative values indicate fewer.
+:::
+
+::: {.notes}
+The supplied call, plotResiduals(mod), uses residuals(mod) with studentization off. For this glmer fit, these are conditional deviance residuals. Their sign records the direction of the discrepancy, and their magnitude is the square root of the grouped binomial observation’s contribution to deviance. Left, the black line connects the quartiles, the histogram summarizes the residuals, and the two curves compare empirical and Gaussian densities. Right, the fitted values incorporate the estimated child intercepts. The dotted lines are reference guides.
+:::
+
+## What the residuals tell us {.findings}
+
+**Center and tails.** The 616 residuals broadly follow the Q–Q line through the center, with steps and departures in the tails. A few cross the ±3 guides in the right panel (range −3.53 to +3.67).
+
+**Why bands appear.** Each share comes from six trials and can take only seven values. As fitted probabilities change, these counts trace separate bands in the right panel.
+
+**Limits of the check.** The binomial model allows discrete, non-normal residuals. The Q–Q plot alone cannot establish independence, rule out extra-binomial variation, or verify the random-intercept distribution.
+
+::: {.notes}
+A Gaussian Q–Q plot compares ordered deviance residuals with Gaussian quantiles. Curvature measures departure from that reference, but ordinary Gaussian errors are not assumed here. Poor and Rich counts reuse the same trials and are exact complements in the two-house condition. The child intercept variance was estimated near zero. Neither issue is resolved by the residual plot. A simulation-based dispersion check would address a different question and was not performed. See the [lme4 residuals reference](https://lme4.github.io/lme4/reference/residuals.merMod.html) and the [DHARMa vignette](https://cran.r-project.org/web/packages/DHARMa/vignettes/DHARMa.html).
+:::
+
+## Model predictions {.chart-slide}
+
+```{r}
+#| fig-width: 12.5
+#| fig-height: 6.1
+#| dpi: 175
+#| out-width: "100%"
+#| fig-alt: "Four panels of model-predicted placement probabilities using the same arrangement as the observed graph. The predicted White–Black gaps for low- and high-wealth houses are each smaller in the three-house task."
+predicted_plot
+```
+
+::: {.chart-caption}
+**Same comparison, after adjustment.** Error bars show each predicted share ±2 standard errors.
+:::
+
+::: {.notes}
+The predictions come from ggaverage() in the supplied R code. The panel layout matches the observed graph. These error bars describe uncertainty in individual predictions. They do not test whether the White–Black gap changed across tasks.
+:::
+
+## White–Black gaps were smaller with three houses {.takeaway}
+
+::: {.findings}
+**With two houses:** Children placed Black targets in the low-wealth house more often than White targets, and White targets in the high-wealth house more often than Black targets.
+
+**With three houses:** Both gaps were smaller in the observed data and in the model predictions.
+:::
+
+::: {.key-point}
+The plots show a descriptive pattern. The next slide tests condition differences within each target race. Testing whether race gaps narrowed would require comparing the gaps themselves.
+:::
+
+::: {.notes}
+Compare Black minus White for low-wealth choices and White minus Black for high-wealth choices. For each, subtract the three-house gap from the two-house gap on the probability scale, and estimate uncertainty for that difference. A test of two versus three houses for one target race is not the same contrast. The supplied script begins a follow-up contrast block, but neither figure shows a completed test of the change in the race gap.
+:::
+
+## Significant differences by house condition {.condition-contrasts}
+
+Six of eight comparisons were significant. In all six, the estimated placement rate was lower in the 3-house condition.
+
+```{r}
+#| results: asis
+knitr::kable(contrast_table, format = "html", align = "llrrrr", row.names = FALSE)
+```
+
+::: {.method-note}
+Change = 3-house minus 2-house, in percentage points. Only contrasts with Holm-adjusted *p* ≤ .05 are shown.
+:::
+
+::: {.notes}
+These are the supplied model’s emmeans condition contrasts on the probability scale. The table controls the family-wise error rate by applying Holm across all eight race-by-placement tests. The two comparisons not shown are White–Poor and Black–Rich. Each estimate is computed before rounding. The contrast table uses emmeans reference-grid averaging, whereas the plots use ggaverage, so the estimates are not identical to the plotted values. The original model produced a singular-fit warning. These within-race contrasts do not test whether a between-race gap narrowed or whether children changed their beliefs.
+:::
+
+## Sources {.sources}
+
+**Study and data:** MATH 354 course handout, *In Class Data Analysis*, and the accompanying placement dataset.
+
+**R packages used:** tidyverse, lme4, ggeffects, patchwork, and emmeans.
+
+
+::: {#refs}
+:::
+
+## Appendix: Model specification {.appendix}
+
+**Binomial logit model.** For each child, target race, and house outcome (low or high), the numerator counts placements in that house and the trial count supplies the denominator.
+
+::: {.model-formula}
+```{.text}
+Proportion ~ Placement * Condition * TargetRace +
+             Age + Location + SubRace + (1 | ID)
+```
+:::
+
+- The interaction includes all lower-order terms and lets the race gap differ by task and by house outcome.
+- The two outcomes share the same trials. In the two-house task, the low and high counts are exact complements.
+
+::: {.notes}
+This is the formula in code.r, with a binomial family, logit link, and n_trials as weights. A child intercept allows repeated rows from the same child to share a baseline, but does not capture the exact dependence between two outcomes from the same set of trials. The singular fit means the estimated intercept variance is at or near the boundary. The plots are useful descriptively. A joint analysis would need to account for the mutually exclusive choices and the absence of a middle option in one task.
+:::
+
+## What We did Different {.measurement}
+
+* **Our Original Models**
+
+* $\hat{Y} = \hat{B_0} + \hat{B+1} * x_1 + \hat{B_2}x_1 x_2 + \hat{B_3} * x_1 x_3$
+
+* $\hat{Y} = \hat{B_0} + \hat{B+1} * x_1 + \hat{B_2} * x_2 + \hat{B_3} * x_3 + \hat{B_4} * x_4 + \hat{B_5} * x_5 + \hat{B_6} * x_6 + \hat{B_7} * x_7$
+
+* Switch from emtrends suggested on exam to emmmeans for post hoc testing
+
+* Switched to a generalized mixed effects model with random intercept for each participant
+
+::: {.key-point}
+Overall we stayed pretty similar to our original plans, reconciling small differences in our original ideas from in class. The only major change was changing our model and we did not need any residual transformations that were suggested if needed on the exam (IRWLS or log transformation).
+:::

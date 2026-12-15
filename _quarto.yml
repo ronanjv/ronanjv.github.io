@@ -47,6 +47,8 @@ website:
          href: HW4/HW4.qmd
        - text: "Homework 5 – Regression 2"
          href: HW5/HW5.qmd
+       - text: "Data Analysis Final – SlideDeck"
+         href: SlideDeckFinal/Project/SlideDeck.qmd
 
 page-footer:
   left: "© 2026 Colgate University Student Portfolio"
